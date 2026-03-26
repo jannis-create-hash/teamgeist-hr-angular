@@ -1,0 +1,64 @@
+<div class="header-container" style="justify-content: space-between;">
+  <div style="display: flex; align-items: center;">
+    <img src="assets/logo.png" alt="Teamgeist HR Logo" class="logo">
+    <h1>Mitarbeiterverwaltung</h1>
+  </div>
+  <div style="display: flex; align-items: center;">
+    <button routerLink="/" style="margin-bottom: 0; margin-right: 0;">Ausloggen</button>
+  </div>
+</div>
+<br><br>
+
+<button (click)="popupAdd.showModal()">Mitarbeiter hinzufügen</button>
+<button (click)="popupEdit.showModal()">Mitarbeiter bearbeiten</button>
+<button (click)="popupDelete.showModal()">Mitarbeiter löschen</button>
+
+<dialog #popupAdd>
+  <h2>Neuen Mitarbeiter anlegen</h2>
+  <form method="dialog">
+    <table>
+      <tr>
+        <td>ID</td>
+        <td><input type="number" required></td>
+      </tr>
+      <tr>
+        <td>Vorname:</td>
+        <td><input type="text" required></td>
+      </tr>
+      <tr>
+        <td>Nachname:</td>
+        <td><input type="text" required></td>
+      </tr>
+      <tr>
+        <td>Abteilung:</td>
+        <td><input type="text" required></td>
+      </tr>
+    </table>
+    <br>
+    <button type="submit">Speichern</button>
+    <button type="button" (click)="popupAdd.close()">Abbrechen</button>
+  </form>
+</dialog>
+
+<dialog #popupEdit>
+  <h2>Mitarbeiterdaten bearbeiten</h2>
+  <form method="dialog">
+    <p>Bitte gib die ID oder den Namen des Mitarbeiters ein:</p>
+    <input type="text" placeholder="Name oder ID..." required>
+    <br><br>
+    <button type="submit">Suchen &amp; Bearbeiten</button>
+    <button type="button" (click)="popupEdit.close()">Abbrechen</button>
+  </form>
+</dialog>
+
+<dialog #popupDelete>
+  <h2>Mitarbeiter löschen</h2>
+  <form method="dialog">
+    <p>Welcher Mitarbeiter soll gelöscht werden?</p>
+    <input type="text" placeholder="Name oder ID..." required>
+    <br><br>
+    <p style="color: red;">Achtung: Diese Aktion kann nicht rückgängig gemacht werden!</p>
+    <button type="submit">Endgültig löschen</button>
+    <button type="button" (click)="popupDelete.close()">Abbrechen</button>
+  </form>
+</dialog>
