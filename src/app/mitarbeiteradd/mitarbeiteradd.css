@@ -1,0 +1,22 @@
+div {
+  margin-bottom: 15px;
+}
+
+label {
+  font-size: 12px;
+  color: #a0a0a0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+input {
+  display: block;
+  margin-top: 5px;
+  width: 320px;
+  padding: 10px;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  border: 1px solid #444;
+  border-radius: 4px;
+  font-size: 14px;
+}
