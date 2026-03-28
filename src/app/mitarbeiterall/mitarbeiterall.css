@@ -1,0 +1,31 @@
+.mitarbeiter-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background-color: #1a1a1a;
+  border: 1px solid #333;
+  border-left: 3px solid #2563FF;
+  border-radius: 4px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+}
+
+.mitarbeiter-nr {
+  color: #2563FF;
+  font-weight: bold;
+  min-width: 50px;
+}
+
+.mitarbeiter-name {
+  font-weight: 600;
+  min-width: 180px;
+}
+
+.mitarbeiter-abteilung {
+  color: #a0a0a0;
+  min-width: 150px;
+}
+
+.mitarbeiter-position {
+  color: #a0a0a0;
+}
