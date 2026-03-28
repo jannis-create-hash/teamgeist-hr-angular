@@ -1,0 +1,15 @@
+nav a {
+  color: #a0a0a0;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+nav a:hover,
+nav a.nav-active {
+  color: #ffffff;
+  background-color: #2563FF;
+}

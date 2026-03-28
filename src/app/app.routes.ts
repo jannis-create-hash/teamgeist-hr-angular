@@ -1,12 +1,8 @@
 import { Routes } from '@angular/router';
-import { Home } from './home/home';
-import { Login } from './login/login';
-import { Register } from './register/register';
-import { Dashboard } from './dashboard/dashboard';
+import { Mitarbeiteradd } from './mitarbeiteradd/mitarbeiteradd';
+import { Mitarbeiterall } from './mitarbeiterall/mitarbeiterall';
 
 export const routes: Routes = [
-  { path: '', component: Home },
-  { path: 'login', component: Login },
-  { path: 'register', component: Register },
-  { path: 'dashboard', component: Dashboard },
+    { path: 'Mitarbeiteradd', component: Mitarbeiteradd },
+    { path: 'Mitarbeiterall', component: Mitarbeiterall }
 ];
