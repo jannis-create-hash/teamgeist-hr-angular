@@ -18,16 +18,16 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, './dist/Singlepage/browser', 'index.html'));
 });
 
-// SPA fallback — required so Angular routing works on direct URL access / refresh
-app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, './dist/Singlepage/browser', 'index.html'));
-});
-
 app.get('/health', (req, res) => {
     res.json({
         status: 'OK',
         timestamp: new Date().toISOString()
     });
+});
+
+// SPA fallback — required so Angular routing works on direct URL access / refresh
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, './dist/Singlepage/browser', 'index.html'));
 });
 
 // Start server
