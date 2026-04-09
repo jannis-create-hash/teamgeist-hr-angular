@@ -13,11 +13,11 @@ export class MitarbeiterService {
     constructor(private http: HttpClient) {}
 
     getMitarbeiter() {
-        return this.http.get('http://localhost:3000/api/mitarbeiter?token=123');
+        return this.http.get('https://teamgeist-hr-api-d9923c06a4fa.herokuapp.com/api/mitarbeiter?token=123');
     }
 
     addMitarbeiter(postMitarbeiter: Object) {
-        let endPoint = 'http://localhost:3000/api/mitarbeiter';
+        let endPoint = 'https://teamgeist-hr-api-d9923c06a4fa.herokuapp.com/api/mitarbeiter';
         return this.http.post(endPoint, postMitarbeiter, httpOptions);
     }
 }
