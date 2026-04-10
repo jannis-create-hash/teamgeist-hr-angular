@@ -1,8 +1,13 @@
 import { Routes } from '@angular/router';
-import { Mitarbeiteradd } from './mitarbeiteradd/mitarbeiteradd';
-import { Mitarbeiterall } from './mitarbeiterall/mitarbeiterall';
+import { Home } from './home/home';
+import { Login } from './login/login';
+import { Register } from './register/register';
+import { Dashboard } from './dashboard/dashboard';
+import { authGuard } from './auth.guard';
 
 export const routes: Routes = [
-    { path: 'Mitarbeiteradd', component: Mitarbeiteradd },
-    { path: 'Mitarbeiterall', component: Mitarbeiterall }
+    { path: '', component: Home },
+    { path: 'login', component: Login },
+    { path: 'register', component: Register },
+    { path: 'dashboard', component: Dashboard, canActivate: [authGuard] }
 ];
