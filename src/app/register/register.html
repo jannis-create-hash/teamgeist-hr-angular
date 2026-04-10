@@ -1,5 +1,5 @@
 <div class="auth-body">
-  <form class="auth-box modern">
+  <form class="auth-box modern" (ngSubmit)="handleRegister()">
     <div class="auth-logo-container">
       <img src="assets/logo.png" alt="Teamgeist Logo" class="auth-logo-img">
       <h2 class="auth-logo-text">Team<span class="auth-logo-highlight">geist</span></h2>
@@ -9,13 +9,17 @@
     <p class="auth-untertext">Erstellen Sie ein neues Konto.</p>
 
     <label for="name" class="auth-label">Name</label>
-    <input type="text" id="name" name="name" required class="auth-input-field">
+    <input type="text" id="name" name="name" [(ngModel)]="name" required class="auth-input-field">
 
     <label for="email" class="auth-label">E-Mail-Adresse</label>
-    <input type="email" id="email" name="email" required class="auth-input-field">
+    <input type="email" id="email" name="email" [(ngModel)]="email" required class="auth-input-field">
 
     <label for="password" class="auth-label">Passwort</label>
-    <input type="password" id="password" name="password" required class="auth-input-field last">
+    <input type="password" id="password" name="password" [(ngModel)]="password" required class="auth-input-field last">
+
+    @if (errorMsg) {
+      <p style="color: red; margin-bottom: 10px;">{{ errorMsg }}</p>
+    }
 
     <button type="submit" class="auth-submit-button">
       Registrieren
