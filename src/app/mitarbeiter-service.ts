@@ -17,7 +17,7 @@ export class MitarbeiterService {
     }
 
     getMitarbeiter() {
-        return this.http.get(BASE_URL + '/api/mitarbeiter');
+        return this.http.get(BASE_URL + '/api/mitarbeiter', { headers: this.getHeaders() });
     }
 
     addMitarbeiter(mitarbeiter: Object) {
