@@ -4,61 +4,101 @@
     <h1>Mitarbeiterverwaltung</h1>
   </div>
   <div style="display: flex; align-items: center;">
-    <button routerLink="/" style="margin-bottom: 0; margin-right: 0;">Ausloggen</button>
+    <button (click)="handleLogoff()" style="margin-bottom: 0; margin-right: 0;">Ausloggen</button>
   </div>
 </div>
 <br><br>
 
-<button (click)="popupAdd.showModal()">Mitarbeiter hinzufügen</button>
-<button (click)="popupEdit.showModal()">Mitarbeiter bearbeiten</button>
-<button (click)="popupDelete.showModal()">Mitarbeiter löschen</button>
+<div class="stats-container">
+  <div class="stats-card">
+    <span class="stats-zahl">{{ alleMitarbeiter.length }}</span>
+    <span class="stats-label">Mitarbeiter gesamt</span>
+  </div>
+</div>
 
+<div class="toolbar">
+  <input type="text" [(ngModel)]="suchbegriff" (input)="filterTabelle()" placeholder="Suchen nach Name oder Abteilung...">
+  <button (click)="openAddDialog()">+ Mitarbeiter hinzufügen</button>
+</div>
+
+<table id="mitarbeiter-tabelle">
+  <thead>
+    <tr>
+      <th (click)="sortieren('id')" class="sortierbar">ID <span class="sort-pfeil">↕</span></th>
+      <th (click)="sortieren('vorname')" class="sortierbar">Vorname <span class="sort-pfeil">↕</span></th>
+      <th (click)="sortieren('nachname')" class="sortierbar">Nachname <span class="sort-pfeil">↕</span></th>
+      <th (click)="sortieren('abteilung')" class="sortierbar">Abteilung <span class="sort-pfeil">↕</span></th>
+      <th>Aktionen</th>
+    </tr>
+  </thead>
+  <tbody>
+    @if (gefilterteMitarbeiter.length === 0) {
+      <tr><td colspan="5">Keine Mitarbeiter gefunden.</td></tr>
+    }
+    @for (m of gefilterteMitarbeiter; track m.id) {
+      <tr>
+        <td>{{ m.id }}</td>
+        <td>{{ m.vorname }}</td>
+        <td>{{ m.nachname }}</td>
+        <td>{{ m.abteilung }}</td>
+        <td>
+          <button (click)="openEdit(m)">Bearbeiten</button>
+          <button (click)="openDelete(m.id)" style="background-color:#dc2626;">Löschen</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<!-- Dialog: Mitarbeiter hinzufügen -->
 <dialog #popupAdd>
   <h2>Neuen Mitarbeiter anlegen</h2>
-  <form method="dialog">
-    <table>
-      <tr>
-        <td>ID</td>
-        <td><input type="number" required></td>
-      </tr>
-      <tr>
-        <td>Vorname:</td>
-        <td><input type="text" required></td>
-      </tr>
-      <tr>
-        <td>Nachname:</td>
-        <td><input type="text" required></td>
-      </tr>
-      <tr>
-        <td>Abteilung:</td>
-        <td><input type="text" required></td>
-      </tr>
-    </table>
-    <br>
-    <button type="submit">Speichern</button>
-    <button type="button" (click)="popupAdd.close()">Abbrechen</button>
-  </form>
+  <table>
+    <tr>
+      <td>Vorname:</td>
+      <td><input type="text" [(ngModel)]="addVorname" required></td>
+    </tr>
+    <tr>
+      <td>Nachname:</td>
+      <td><input type="text" [(ngModel)]="addNachname" required></td>
+    </tr>
+    <tr>
+      <td>Abteilung:</td>
+      <td><input type="text" [(ngModel)]="addAbteilung"></td>
+    </tr>
+  </table>
+  <br>
+  <button (click)="addMitarbeiter()">Speichern</button>
+  <button type="button" (click)="closeAddDialog()">Abbrechen</button>
 </dialog>
 
+<!-- Dialog: Mitarbeiter bearbeiten -->
 <dialog #popupEdit>
   <h2>Mitarbeiterdaten bearbeiten</h2>
-  <form method="dialog">
-    <p>Bitte gib die ID oder den Namen des Mitarbeiters ein:</p>
-    <input type="text" placeholder="Name oder ID..." required>
-    <br><br>
-    <button type="submit">Suchen &amp; Bearbeiten</button>
-    <button type="button" (click)="popupEdit.close()">Abbrechen</button>
-  </form>
+  <table>
+    <tr>
+      <td>Vorname:</td>
+      <td><input type="text" [(ngModel)]="editVorname" required></td>
+    </tr>
+    <tr>
+      <td>Nachname:</td>
+      <td><input type="text" [(ngModel)]="editNachname" required></td>
+    </tr>
+    <tr>
+      <td>Abteilung:</td>
+      <td><input type="text" [(ngModel)]="editAbteilung"></td>
+    </tr>
+  </table>
+  <br>
+  <button (click)="editMitarbeiter()">Speichern</button>
+  <button type="button" (click)="closeEditDialog()">Abbrechen</button>
 </dialog>
 
+<!-- Dialog: Mitarbeiter löschen -->
 <dialog #popupDelete>
   <h2>Mitarbeiter löschen</h2>
-  <form method="dialog">
-    <p>Welcher Mitarbeiter soll gelöscht werden?</p>
-    <input type="text" placeholder="Name oder ID..." required>
-    <br><br>
-    <p style="color: red;">Achtung: Diese Aktion kann nicht rückgängig gemacht werden!</p>
-    <button type="submit">Endgültig löschen</button>
-    <button type="button" (click)="popupDelete.close()">Abbrechen</button>
-  </form>
+  <p>Möchten Sie diesen Mitarbeiter wirklich löschen?</p>
+  <p style="color: red;">Achtung: Diese Aktion kann nicht rückgängig gemacht werden!</p>
+  <button (click)="confirmDelete()">Endgültig löschen</button>
+  <button type="button" (click)="closeDeleteDialog()">Abbrechen</button>
 </dialog>
