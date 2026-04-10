@@ -35,10 +35,6 @@ export class Dashboard implements OnInit {
   constructor(private mitarbeiterService: MitarbeiterService, private router: Router) {}
 
   ngOnInit() {
-    if (!localStorage.getItem('token')) {
-      this.router.navigate(['/login']);
-      return;
-    }
     this.loadMitarbeiter();
   }
 
@@ -55,10 +51,19 @@ export class Dashboard implements OnInit {
   filterTabelle() {
     const suche = this.suchbegriff.toLowerCase();
     this.gefilterteMitarbeiter = this.alleMitarbeiter.filter(m =>
-      m.vorname.toLowerCase().includes(suche) ||
-      m.nachname.toLowerCase().includes(suche) ||
-      m.abteilung.toLowerCase().includes(suche)
+      (m.vorname ?? '').toLowerCase().includes(suche) ||
+      (m.nachname ?? '').toLowerCase().includes(suche) ||
+      (m.abteilung ?? '').toLowerCase().includes(suche)
     );
+    if (this.gefilterteMitarbeiter.length > 0) {
+      this.gefilterteMitarbeiter.sort((a, b) => {
+        const x = String(a[this.sortSpalte] ?? '').toLowerCase();
+        const y = String(b[this.sortSpalte] ?? '').toLowerCase();
+        if (x < y) return this.sortAufsteigend ? -1 : 1;
+        if (x > y) return this.sortAufsteigend ? 1 : -1;
+        return 0;
+      });
+    }
   }
 
   sortieren(spalte: string) {
